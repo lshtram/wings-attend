@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Wings Attendance - Teacher App</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../shared/styles.css" />
+  </head>
+  <body>
+    <!-- App Container to simulate mobile frame -->
+    <div id="app-container">
+      <!-- 1. LOGIN SCREEN -->
+      <div id="view-login" class="screen active">
+        <div class="login-wrapper">
+          <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h1>Wings Attendance</h1>
+          <h2>Teacher Access</h2>
+
+          <form id="login-form">
+            <div class="input-group">
+              <i class="fa-regular fa-envelope"></i>
+              <input
+                type="email"
+                placeholder="Email Address"
+                value="teacher@wings.edu"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <i class="fa-solid fa-lock"></i>
+              <input
+                type="password"
+                placeholder="Password"
+                value="password123"
+                required
+              />
+            </div>
+            <a href="#" class="forgot-pwd">Forgot Password?</a>
+            <button type="submit" class="btn-primary">LOG IN</button>
+
+            <div class="divider"><span>OR</span></div>
+
+            <button type="button" class="btn-biometric" onclick="app.login()">
+              <i class="fa-solid fa-fingerprint"></i>
+              <span>Use TouchID</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- MAIN APP FRAME (Header, Content Area, Bottom Nav) -->
+      <div id="main-app" class="hidden">
+        <!-- Dynamic Content Area -->
+        <div id="content-area">
+          <!-- 2. HOME / DASHBOARD TAB -->
+          <div id="tab-home" class="tab-content active">
+            <header class="app-header">
+              <div class="header-info">
+                <h3>Good Morning,</h3>
+                <h2 id="teacher-name">Sarah Jenkins</h2>
+                <p id="current-date">Wed, Oct 25, 2023</p>
+              </div>
+              <div class="header-actions">
+                <i class="fa-regular fa-bell"></i>
+                <div class="avatar-small">
+                  <img src="https://i.pravatar.cc/150?u=sarah" alt="Profile" />
+                </div>
+              </div>
+            </header>
+
+            <div class="scroll-container">
+              <h4 class="section-title">Today's Schedule</h4>
+
+              <!-- Primary Active Class Card -->
+              <div class="lesson-card active-card">
+                <div class="card-header">
+                  <span class="time">09:00 AM - 10:15 AM</span>
+                  <span class="room">Room 301</span>
+                </div>
+                <h3>English Literature</h3>
+                <p class="subtitle">
+                  Grade 10B · 'The Great Gatsby - Chapter 4'
+                </p>
+                <div class="card-footer">
+                  <span class="enrollment"
+                    ><i class="fa-solid fa-users"></i> 28 Students</span
+                  >
+                  <span class="status">Starts in 10m</span>
+                </div>
+                <button
+                  class="btn-primary"
+                  onclick="
+                    app.openAttendanceFlow('English Literature', '09:00 AM', 28)
+                  "
+                >
+                  Start & Mark Attendance
+                  <i class="fa-solid fa-circle-check"></i>
+                </button>
+              </div>
+
+              <!-- Upcoming Class Card -->
+              <div class="lesson-card default-card">
+                <div class="card-header">
+                  <span class="time">11:00 AM - 12:15 PM</span>
+                  <span class="room">Room 204</span>
+                </div>
+                <h3>History: World War II</h3>
+                <p class="subtitle">Grade 11A</p>
+                <div class="card-footer">
+                  <span class="enrollment"
+                    ><i class="fa-solid fa-users"></i> 26 Students</span
+                  >
+                  <button class="btn-secondary">Prepare</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. COURSE DIRECTORY TAB -->
+          <div id="tab-directory" class="tab-content hidden">
+            <header class="simple-header">
+              <h2>My Courses</h2>
+            </header>
+            <div class="scroll-container">
+              <div class="course-list">
+                <div class="course-list-item">
+                  <div class="course-info">
+                    <h4>Advanced Algebra II</h4>
+                    <p>Mon, Wed | 09:00 AM - 10:15 AM</p>
+                  </div>
+                  <div style="display: flex; gap: 4px; align-items: center;">
+                    <button class="btn-icon" onclick="app.openBroadcastFlow('Advanced Algebra II')" title="Broadcast to Class">
+                      <i class="fa-regular fa-paper-plane"></i>
+                    </button>
+                    <i class="fa-solid fa-chevron-right" style="padding: 8px; color: var(--primary-teal);"></i>
+                  </div>
+                </div>
+                <div class="course-list-item">
+                  <div class="course-info">
+                    <h4>World History 101</h4>
+                    <p>Tue, Thu | 11:00 AM - 12:30 PM</p>
+                  </div>
+                  <div style="display: flex; gap: 4px; align-items: center;">
+                    <button class="btn-icon" onclick="app.openBroadcastFlow('World History 101')" title="Broadcast to Class">
+                      <i class="fa-regular fa-paper-plane"></i>
+                    </button>
+                    <i class="fa-solid fa-chevron-right" style="padding: 8px; color: var(--primary-teal);"></i>
+                  </div>
+                </div>
+                <div class="course-list-item">
+                  <div class="course-info">
+                    <h4>Creative Writing Workshop</h4>
+                    <p>Friday | 01:00 PM - 03:00 PM</p>
+                  </div>
+                  <div style="display: flex; gap: 4px; align-items: center;">
+                    <button class="btn-icon" onclick="app.openBroadcastFlow('Creative Writing Workshop')" title="Broadcast to Class">
+                      <i class="fa-regular fa-paper-plane"></i>
+                    </button>
+                    <i class="fa-solid fa-chevron-right" style="padding: 8px; color: var(--primary-teal);"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. TIMESHEET TAB -->
+          <div id="tab-timesheet" class="tab-content hidden">
+            <header class="simple-header">
+              <h2>Timesheet</h2>
+              <button class="btn-icon">
+                <i class="fa-solid fa-file-export"></i>
+              </button>
+            </header>
+
+            <div class="scroll-container">
+              <div class="summary-card">
+                <h3>Total Hours: 32h 30m</h3>
+                <p>Current Period: Oct 1 - Oct 31</p>
+              </div>
+
+              <button class="btn-primary outline mb-20">
+                + Log Additional Hours
+              </button>
+
+              <h4 class="section-title">Recent History</h4>
+              <div class="history-list">
+                <div class="history-item auto-logged">
+                  <div class="hist-icon">
+                    <i class="fa-solid fa-laptop-file"></i>
+                  </div>
+                  <div class="hist-details">
+                    <h5>English Literature</h5>
+                    <p>Oct 24, 09:00 AM (Lesson)</p>
+                  </div>
+                  <div class="hist-hours">1.25h</div>
+                </div>
+                <div class="history-item auto-logged">
+                  <div class="hist-icon">
+                    <i class="fa-solid fa-laptop-file"></i>
+                  </div>
+                  <div class="hist-details">
+                    <h5>History: WW II</h5>
+                    <p>Oct 24, 11:00 AM (Lesson)</p>
+                  </div>
+                  <div class="hist-hours">1.25h</div>
+                </div>
+                <div class="history-item manual-logged">
+                  <div class="hist-icon">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </div>
+                  <div class="hist-details">
+                    <h5>Lesson Planning</h5>
+                    <p>Oct 23 (Manual Entry)</p>
+                  </div>
+                  <div class="hist-hours">2.00h</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. PROFILE / LOGOUT TAB -->
+          <div id="tab-profile" class="tab-content hidden">
+            <header class="simple-header">
+              <h2>Profile</h2>
+            </header>
+            <div class="scroll-container center-content">
+              <div class="avatar-large">
+                <img src="https://i.pravatar.cc/150?u=sarah" alt="Profile" />
+              </div>
+              <h2>Sarah Jenkins</h2>
+              <p>Senior Teacher</p>
+              <br /><br />
+              <button class="btn-danger" onclick="app.logout()">Log Out</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+          <a href="#" class="nav-item active" data-target="tab-home">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+          <a href="#" class="nav-item" data-target="tab-directory">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Courses</span>
+          </a>
+          <a href="#" class="nav-item" data-target="tab-timesheet">
+            <i class="fa-regular fa-clock"></i>
+            <span>Timesheet</span>
+          </a>
+          <a href="#" class="nav-item" data-target="tab-profile">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Overlay: ATTENDANCE FLOW SCREEN -->
+      <div id="attendance-flow" class="overlay-screen hidden">
+        <header class="attendance-header">
+          <button class="btn-icon" onclick="app.closeAttendanceFlow()">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div class="att-title">
+            <h2 id="att-course-name">English Literature</h2>
+            <p id="att-course-time">Oct 25, 09:00 AM</p>
+          </div>
+          <button class="btn-icon" style="visibility: hidden;">
+            <i class="fa-regular fa-comment-dots"></i>
+          </button>
+        </header>
+
+        <div class="attendance-scroll-area">
+          <!-- Not Yet Marked Section -->
+          <div class="attendance-section">
+            <div class="section-header">
+              <h4>Not Yet Marked (<span id="unmarked-count">0</span>)</h4>
+            </div>
+            <div class="student-grid" id="unmarked-grid">
+              <!-- Instantiated via JS -->
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <!-- Attendees / Marked Section -->
+          <div class="attendance-section">
+            <div class="section-header">
+              <h4 class="text-teal">
+                Attendees / Marked (<span id="marked-count">0</span>)
+              </h4>
+            </div>
+            <div class="student-list" id="marked-list">
+              <!-- Instantiated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixed Bottom Action Bar -->
+        <div class="attendance-footer">
+          <button
+            class="btn-primary full-width shadow"
+            onclick="app.submitAttendance()"
+          >
+            Submit Attendance Record
+          </button>
+        </div>
+      </div>
+        <!-- Overlay: BROADCAST MESSAGE FLOW -->
+        <div id="broadcast-flow" class="overlay-screen hidden">
+          <header class="attendance-header">
+            <button class="btn-icon" onclick="app.closeBroadcastFlow()">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="att-title">
+              <h2 id="broadcast-title">New Message</h2>
+              <p id="broadcast-recipient">To: English Literature (28 Students)</p>
+            </div>
+            <button class="btn-icon" style="visibility: hidden;">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </header>
+
+          <div class="attendance-scroll-area">
+            <div class="message-container" style="padding: 20px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-muted);">Message Context:</label>
+              <textarea id="broadcast-text" rows="8" style="width: 100%; padding: 16px; border-radius: 12px; border: 1px solid var(--border-color); font-family: 'Inter'; font-size: 16px; margin-bottom: 24px;" placeholder="Type your message to the class here..."></textarea>
+              
+              <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 24px; padding: 16px; background: var(--surface-white); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <i class="fa-solid fa-mobile-screen-button" style="color: var(--primary-teal); font-size: 24px;"></i>
+                <div style="flex: 1;">
+                  <h4 style="margin: 0; font-size: 14px; color: var(--text-main);">Push Notification</h4>
+                  <p style="margin: 0; font-size: 12px; color: var(--text-muted);">Sends directly to student lock screens.</p>
+                </div>
+                <!-- Simple CSS Toggle Switch -->
+                <label class="switch" style="position: relative; display: inline-block; width: 50px; height: 28px;">
+                  <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                  <span class="slider round" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--primary-teal); border-radius: 34px; transition: .4s;">
+                    <span style="position: absolute; content: ''; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(22px);"></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fixed Bottom Action Bar -->
+          <div class="attendance-footer">
+            <button
+              class="btn-primary full-width shadow"
+              onclick="app.sendBroadcast()"
+            >
+              <i class="fa-regular fa-paper-plane" style="margin-right: 8px;"></i> Send Message
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Script references -->
+      <script src="./app.js"></script>
+    </body>
+  </html>

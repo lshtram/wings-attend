@@ -1,0 +1,7 @@
+{
+  "name": "@wings-attend/shared-types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript interfaces for Wings Attendance App",
+  "main": "index.js",
+  "types": "index.d.ts"
+}

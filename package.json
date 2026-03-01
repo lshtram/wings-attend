@@ -1,0 +1,16 @@
+{
+  "name": "wings-attend",
+  "version": "1.0.0",
+  "description": "Wings Attendance App - Monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:admin": "npm run dev --workspace=web-admin",
+    "dev:teacher": "npm run dev --workspace=web-teacher",
+    "dev:student": "npm run dev --workspace=web-student",
+    "install:all": "npm install"
+  }
+}

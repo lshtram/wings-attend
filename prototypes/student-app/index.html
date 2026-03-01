@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wings Attendance - Student App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../shared/styles.css"> <!-- Shared single source of truth stylesheet -->
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <!-- 1. LOGIN SCREEN -->
+        <div id="view-login" class="screen active">
+            <div class="login-wrapper">
+                <div class="logo">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <h1>Wings Attendance</h1>
+                <h2>Student Access</h2>
+                
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" value="student@wings.edu" required>
+                    </div>
+                    <div class="input-group" style="margin-bottom: 24px;">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password" value="password123" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">LOG IN</button>
+                    
+                    <div class="divider"><span>OR</span></div>
+                    
+                    <button type="button" class="btn-biometric" onclick="app.login()">
+                        <i class="fa-solid fa-face-smile"></i>
+                        <span>Use FaceID</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MAIN APP -->
+        <div id="main-app" class="hidden">
+            <div id="content-area">
+                
+                <!-- HOME TAB -->
+                <div id="tab-home" class="tab-content active">
+                    <header class="app-header">
+                        <div class="header-info">
+                            <h3>Welcome Back,</h3>
+                            <h2>Sarah M.</h2>
+                            <p>Wed, Oct 25, 2023</p>
+                        </div>
+                        <div class="header-actions">
+                            <i class="fa-regular fa-bell"></i>
+                            <div class="avatar-small"><img src="https://i.pravatar.cc/150?u=student1" alt="Profile"></div>
+                        </div>
+                    </header>
+
+                    <div class="scroll-container">
+                        <h4 class="section-title">Up Next For You</h4>
+                        
+                        <!-- Single Upcoming Class Focus (using Teacher App Active Card Style) -->
+                        <div class="lesson-card active-card">
+                            <div class="card-header">
+                                <span class="time">09:00 AM - 10:15 AM</span>
+                                <span class="room">Room 402</span>
+                            </div>
+                            <h3>English Literature</h3>
+                            <p class="subtitle" style="color: rgba(255,255,255,0.9);">Mr. Jenkins</p>
+                            <div class="card-footer">
+                                <span class="status"><i class="fa-solid fa-bolt" style="margin-right: 4px;"></i> Starts in 10m</span>
+                            </div>
+                        </div>
+
+                        <h4 class="section-title">Announcements</h4>
+                        <div class="lesson-card default-card" style="border-left: 4px solid var(--primary-teal);">
+                            <div style="display: flex; gap: 16px; align-items: center;">
+                                <i class="fa-solid fa-bullhorn" style="font-size: 24px; color: var(--primary-teal);"></i>
+                                <div>
+                                    <h3 style="font-size: 16px;">Room Change</h3>
+                                    <p class="subtitle" style="margin: 0; font-size: 13px;">English Literature moved to Room 402 for today.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COURSES (DISCOVERY) TAB -->
+                <div id="tab-courses" class="tab-content hidden">
+                    <header class="simple-header">
+                        <h2>Discover Courses</h2>
+                    </header>
+                    <div class="scroll-container">
+                        
+                        <!-- Course Card 1 using Teacher App Default Card Style -->
+                        <div class="lesson-card default-card">
+                            <div class="card-header">
+                                <span class="time">Mon & Wed | 14:00 - 15:30</span>
+                                <span class="room" style="color: var(--success-green); font-weight: 600;">5 Spots Left</span>
+                            </div>
+                            <h3>Intro to Chemistry</h3>
+                            <p class="subtitle">Instructor: Mrs. Davis</p>
+                            <div class="card-footer">
+                                <button class="btn-primary" style="padding: 10px; font-size: 14px; width: auto;" onclick="app.enroll(this, 'Intro to Chemistry')">
+                                    Enroll Now
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Course Card 2 -->
+                        <div class="lesson-card default-card">
+                            <div class="card-header">
+                                <span class="time">Tuesdays | 16:00 - 18:00</span>
+                                <span class="room" style="color: #ef6c00; font-weight: 600;">2 Spots Left</span>
+                            </div>
+                            <h3>Digital Art Studio</h3>
+                            <p class="subtitle">Instructor: Mr. Roberts</p>
+                            <div class="card-footer">
+                                <button class="btn-primary" style="padding: 10px; font-size: 14px; width: auto;" onclick="app.enroll(this, 'Digital Art Studio')">
+                                    Enroll Now
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- HISTORY TAB -->
+                <div id="tab-history" class="tab-content hidden">
+                    <header class="simple-header">
+                        <h2>Attendance History</h2>
+                    </header>
+                    <div class="scroll-container">
+                        
+                        <div class="lesson-card default-card" style="display: flex; align-items: center; gap: 16px; padding: 12px 20px;">
+                            <div style="background: var(--bg-color); color: var(--primary-teal); width: 60px; height: 60px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                <span style="font-size: 11px; font-weight: 600;">OCT</span>
+                                <strong style="font-size: 20px;">23</strong>
+                            </div>
+                            <div style="flex: 1;">
+                                <h3 style="font-size: 16px; margin-bottom: 4px;">Advanced Algebra II</h3>
+                                <p class="subtitle" style="margin: 0;">Attended · 14:00 - 15:30</p>
+                            </div>
+                            <i class="fa-solid fa-circle-check" style="color: var(--success-green); font-size: 24px;"></i>
+                        </div>
+
+                        <div class="lesson-card default-card" style="display: flex; align-items: center; gap: 16px; padding: 12px 20px;">
+                            <div style="background: var(--bg-color); color: var(--primary-teal); width: 60px; height: 60px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                <span style="font-size: 11px; font-weight: 600;">OCT</span>
+                                <strong style="font-size: 20px;">20</strong>
+                            </div>
+                            <div style="flex: 1;">
+                                <h3 style="font-size: 16px; margin-bottom: 4px;">English Literature</h3>
+                                <p class="subtitle" style="margin: 0;">Attended · 09:00 - 10:15</p>
+                            </div>
+                            <i class="fa-solid fa-circle-check" style="color: var(--success-green); font-size: 24px;"></i>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- PROFILE TAB (Reusing Teacher Profile layout) -->
+                <div id="tab-profile" class="tab-content hidden">
+                    <header class="simple-header">
+                        <h2>Profile</h2>
+                    </header>
+                    <div class="scroll-container center-content">
+                        <div class="avatar-large"><img src="https://i.pravatar.cc/150?u=student1" alt="Profile"></div>
+                        <h2>Sarah M.</h2>
+                        <p>Grade 10</p>
+                        <br><br>
+                        <button class="btn-danger" onclick="app.logout(); return false;">Log Out</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active" data-target="tab-home">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tab-courses">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Discover</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tab-history">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tab-profile">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+        </div>
+
+    </div>
+
+    <!-- Success Overlay -->
+    <div id="success-overlay" class="overlay-screen hidden" style="justify-content: center; align-items: center; background: rgba(255,255,255,0.95); z-index: 999;">
+        <div class="success-content" style="text-align: center;">
+            <div class="success-icon" style="font-size: 80px; color: var(--success-green); margin-bottom: 20px;">
+                <i class="fa-solid fa-circle-check" style="animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);"></i>
+            </div>
+            <h2 id="success-message" style="color: var(--text-main); font-weight: 800; font-size: 24px; margin-bottom: 10px;">Enrolled!</h2>
+            <p style="color: var(--text-muted);">You have been added to the class.</p>
+        </div>
+    </div>
+
+    <style>
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+
+    <script src="./app.js"></script>
+</body>
+</html>
